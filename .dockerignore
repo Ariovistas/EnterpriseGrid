@@ -1,0 +1,13 @@
+node_modules
+dist
+web/node_modules
+web/dist
+web/.angular
+backups
+data
+docs/screenshots
+.git
+.github
+*.db
+*.log
+.env

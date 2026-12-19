@@ -1,0 +1,46 @@
+{
+  "name": "enterprisegrid",
+  "version": "1.0.0",
+  "description": "Self-hosted maintenance, inspection and telemetry workspace for small facilities: asset registry, work orders with offline drafts, recurring plans, telemetry with alerts, reports and admin.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && node --disable-warning=ExperimentalWarning dist/src/server/main.js",
+    "demo": "npm run build && node --disable-warning=ExperimentalWarning dist/src/demo.js",
+    "test": "npm run build && node --disable-warning=ExperimentalWarning --test \"dist/test/**/*.test.js\"",
+    "lint": "eslint .",
+    "cli": "node --disable-warning=ExperimentalWarning dist/src/cli.js",
+    "openapi": "npm run build && node --disable-warning=ExperimentalWarning dist/src/tools/openapi.js",
+    "web:install": "npm --prefix web ci",
+    "web:build": "npm --prefix web run build",
+    "screenshots": "python3 scripts/screenshots.py http://localhost:8790 docs/screenshots",
+    "check": "npm run lint && npm test && npm run web:build"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "keywords": [
+    "maintenance",
+    "cmms",
+    "work-orders",
+    "telemetry",
+    "angular",
+    "express",
+    "sqlite",
+    "typescript"
+  ]
+}

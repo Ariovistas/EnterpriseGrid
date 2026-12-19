@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+data/
+.DS_Store
+coverage/
+*.log
+backups/
+web/dist/
+web/.angular/
+web/node_modules/
+.env

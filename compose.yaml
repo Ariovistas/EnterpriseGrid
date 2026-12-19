@@ -1,0 +1,19 @@
+# docker compose up --build   ->  http://localhost:8790  (sign in as asha, ravi, meera, lena, tomas or dev)
+services:
+  enterprisegrid:
+    build: .
+    image: enterprisegrid:1.0.0
+    ports:
+      - "8790:8790"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EG_DB: /data/enterprisegrid.db
+      EG_BACKUP_DIR: /data/backups
+    volumes:
+      - grid-data:/data
+    restart: unless-stopped
+
+volumes:
+  grid-data:
